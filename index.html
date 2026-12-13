@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>통합 AI 대시보드 v3.5 | JoysGlobal</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="JoysGlobal 통합 AI 대시보드 v3.5와 조캠 강의 사이트">
+
+<style>
+:root{color-scheme:light;--bg:#F2F8FF;--ink:#1B2B5E;--soft:#34508A;--sky:#4A9BFF;--skyt:#1C6FD1;--skybg:#E1EFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.page{max-width:1440px;margin:0 auto;padding:clamp(16px,4vw,32px) clamp(14px,4vw,40px) 48px;display:flex;flex-direction:column;gap:40px}
+body.phone .page{max-width:414px;border:12px solid #DCEBFF;border-radius:44px;margin:24px auto;padding:18px 14px 40px;gap:28px;background:var(--bg)}
+.box{background:#fff;border-radius:24px;box-shadow:0 2px 4px rgba(var(--g),.16),0 12px 28px rgba(var(--g),.22),0 28px 56px rgba(var(--g),.14);--g:74,155,255}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="page">
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,4vw,24px) clamp(16px,4vw,32px)}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:52px;height:52px;border-radius:16px;background:#FFE7E2;color:#D9472F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.brand small{display:block;font-size:14px;color:#2F6FC9;font-weight:700}
+.brand h1{font-size:clamp(24px,6vw,32px);font-weight:800}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.seg{display:flex;gap:4px;background:var(--skybg);border-radius:999px;padding:4px}
+.seg button{border:0;cursor:pointer;border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;font-weight:800;background:transparent;color:var(--skyt)}
+.seg button[aria-pressed=true]{background:var(--sky);color:#fff}
+.chip{font-size:14px;color:#1C5FB8;font-weight:700;background:var(--skybg);border-radius:999px;padding:6px 14px}
+.chip.y{font-size:13px;color:#8A5A00;background:#FFF3C4}
+.chip.g{font-size:13px;color:#0E7A62;background:#D9F6EC}
+.chip.p{font-size:13px;color:#6A45E0;background:#EEE9FF}
+.chip.r{font-size:13px;color:#C2412D;background:#FFE7E2}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid #CFE4FF;border-radius:14px;padding:0 14px;height:44px;width:min(240px,100%)}
+.search input{border:0;outline:none;font:16px 'Noto Sans KR',sans-serif;width:100%;background:transparent;color:var(--ink)}
+.btn{border:0;border-radius:999px;padding:8px 16px;min-height:40px;font-size:15px;font-weight:800;background:var(--sky);color:#fff;cursor:pointer}
+.btn.demo{background:#FFF3C4;color:#8A5A00}
+.btn.demo[aria-pressed=true]{background:#FFB020;color:#fff}
+</style>
+<header class="box">
+  <div class="brand"><div class="logo">JG</div><div><small>JoysGlobal Command Center · v3.5</small><h1>통합 AI 대시보드</h1></div></div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="화면 미리보기 전환"><button id="pc" aria-pressed="true">PC 화면</button><button id="mo" aria-pressed="false">모바일 화면</button></div>
+    <span class="chip" id="date"></span>
+    <span class="chip y" id="mode">공개용 · 예시 데이터</span>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6FC9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="일정·메일·업무 검색" aria-label="검색"></label>
+    <button class="btn" id="re">새로고침</button>
+    <a class="btn" style="background:#126b57;display:inline-flex;align-items:center" href="./campus/index.html">조캠 강의 사이트 →</a>
+  </div>
+</header>
+
+<style>
+.fl{display:flex;flex-direction:column;gap:16px}
+.fh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.fh h2{font-size:26px;font-weight:800}
+.fh span.d{font-size:15px;color:var(--soft)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px}
+.card{border-radius:28px;padding:clamp(18px,5vw,32px);display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--top)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ch h3{font-size:21px;font-weight:700}
+.badge{font-size:14px;border-radius:999px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.it{display:flex;gap:14px;align-items:center;border-radius:14px;padding:14px 16px}
+.it .k{width:58px;flex-shrink:0;font-size:15px;font-weight:800}
+.it .dd{min-width:56px;text-align:center;font-size:14px;font-weight:800;border-radius:10px;padding:4px 8px;flex-shrink:0}
+.it .tx{flex:1}
+.it .tt{font-size:16px;font-weight:600}
+.it .sb{font-size:14px;color:var(--soft)}
+.big{display:flex;align-items:baseline;gap:8px}
+.big b{font-size:60px;font-weight:800;line-height:1;color:#E0650B}
+.note{font-size:13px;color:var(--soft)}
+.err{font-size:14px;font-weight:700;color:#C2412D;background:#FFE7E2;border-radius:12px;padding:10px 12px}
+.empty{font-size:15px;color:var(--soft)}
+</style>
+<section class="fl" id="f1">
+  <div class="fh"><span class="tag" style="color:#1C6FD1;background:#E1EFFF">1층</span><h2>오늘의 화면</h2><span class="d" id="fresh">일정과 업무 수치는 모두 예시입니다.</span></div>
+  <div class="g3">
+    <div class="card box" style="--top:#6BB8FF;--g:74,155,255"><div class="ch"><h3>오늘 일정</h3><span class="badge" style="color:#1C6FD1;background:#E1EFFF" id="evN">-</span></div><div class="fl" id="ev" style="gap:10px"></div><p class="note" id="evS">불러오는 중</p></div>
+    <div class="card box" style="--top:#FF8A7A;--g:255,122,102"><div class="ch"><h3>다가오는 마감</h3><span class="badge" style="color:#C2412D;background:#FFE7E2">7일 안</span></div><div class="fl" id="dl" style="gap:10px"></div><p class="note" id="dlS"></p></div>
+    <div class="card box" style="--top:#FFD54A;--g:245,180,20;background:#FFF9E3"><div class="ch"><h3>읽지 않은 메일</h3><span class="badge" style="color:#8A5A00;background:#FFEFB0">Gmail</span></div><div class="big"><b id="mN">-</b><span>건을 아직 읽지 않았어요</span></div><div class="fl" id="ml" style="gap:10px"></div><p class="note" id="mlS">불러오는 중</p></div>
+  </div>
+</section>
+
+<style>
+.g6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.room{cursor:pointer;text-align:left;border:3px solid #fff;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px;font:inherit;color:inherit}
+.room[aria-pressed=true]{border-color:var(--ink2)}
+.room.off{cursor:default}
+.rh{display:flex;align-items:center;gap:14px}
+.ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rh h3{font-size:21px;font-weight:800}
+.rh p{font-size:14px}
+.cnt{margin-left:auto;font-size:30px;font-weight:800;line-height:1}
+.cnt small{font-size:14px;font-weight:700}
+.mix{display:flex;flex-wrap:wrap;gap:6px}
+.open{border-radius:28px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:18px;--g:46,196,160}
+.open h3{font-size:26px;font-weight:800}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
+.sub2{font-size:15px;font-weight:800;color:var(--soft)}
+</style>
+<section class="fl" id="f2">
+  <div class="fh"><span class="tag" style="color:#0E7A62;background:#D9F6EC">2층</span><h2>업무 방</h2><span class="d" id="f2S">업무 목록의 열린 일을 분야별로 보여 줘요</span></div>
+  <div class="g6" id="rooms"></div>
+  <div class="open box" id="open"></div>
+</section>
+
+<style>
+.g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px}
+.ln{border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ln .rh h3{font-size:18px}
+.ln p{font-size:14px;color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #CFE4FF;padding-top:16px;font-size:13px;color:var(--soft)}
+</style>
+<section class="fl" id="f3">
+  <div class="fh"><span class="tag" style="color:#C2412D;background:#FFE7E2">3층</span><h2>연결부</h2><span class="d">어디서 데이터를 끌어오는지, 지금 연결이 살아 있는지</span></div>
+  <div class="g5" id="links"></div>
+  <div class="fh" style="margin-top:8px"><h2 style="font-size:21px">일하는 럭키들</h2><span class="d">자동화 활용 예시</span></div>
+  <div class="g5" id="agents"></div>
+</section>
+<footer><span id="foot">공개 예시 화면입니다. 개인 메일, 일정, 업무 데이터는 불러오지 않습니다.</span><span>JoysGlobal · v3.5</span></footer>
+</div>
+
+<script>{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const now=new Date(),today=ymd(now),wk=['일','월','화','수','목','금','토'];
+const plus=n=>ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+n));
+const in7=plus(7),in30=plus(30);
+$('date').textContent=now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+wk[now.getDay()]+'요일';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const svg=(d,c)=>'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+const P={lecture:'M3 5h18v11H3z M8 20h8 M12 16v4',phd:'M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5',mentor:'M9 8a3 3 0 1 0 0-.01 M3 20c0-3 3-5 6-5s6 2 6 5 M17 11a2.5 2.5 0 1 0 0-.01 M16 15c3 0 5 2 5 5',meet:'M4 7h16v12H4z M9 7V5h6v2 M4 12h16',shop:'M5 8h14l-1 12H6z M9 8a3 3 0 0 1 6 0',video:'M3 6h18v12H3z M10 9l5 3-5 3z',cal:'M4 6h16v14H4z M8 3v5 M16 3v5 M4 11h16',mail:'M3 6h18v12H3z M3 7l9 7 9-7',drive:'M4 7h6l2 2h8v10H4z',cart:'M3 4h3l2 11h11l2-8H7 M9 20h.01 M18 20h.01',chart:'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',note:'M6 3h9l4 4v14H6z M9 12h7 M9 16h7',gear:'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3',home:'M3 11l9-7 9 7v9H3z M10 20v-6h4v6',clock:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18 M12 7v5l3 2'};
+const rgb=h=>{const n=parseInt(h.slice(1),16);return((n>>16)&255)+','+((n>>8)&255)+','+(n&255)};
+const link=u=>u&&String(u).startsWith('https://')?u:null;
+const item=(bg,k,kCls,kCss,t,s,href)=>{const d=el(href?'a':'div','it');d.style.background=bg;if(href){d.href=href;d.target='_blank';d.rel='noopener'}const kk=el('span',kCls,k);kk.style.cssText=kCss;d.append(kk);const tx=el('div','tx');tx.append(el('p','tt',t));if(s)tx.append(el('p','sb',s));d.append(tx);d.dataset.s=(t+' '+(s||'')).toLowerCase();return d};
+const fill=(id,arr,emp)=>{const u=$(id);u.replaceChildren(...arr);if(!arr.length&&emp)u.append(el('p','empty',emp))};
+
+// ---------- 상태 ----------
+const S={cal:null,mail:null,notion:null,drive:null,demo:true,picked:'강의·사업'};
+const conn={cal:['확인 중','y'],mail:['확인 중','y'],notion:['확인 중','y'],drive:['강의 방을 열면 확인','y']};
+
+const errs={};
+
+// ---------- 예시 데이터 (발표 모드, 연결 전) ----------
+const SAMPLE={
+ cal:{events:[{summary:'워케이션 1일차 시작',location:'예시 장소',start:{dateTime:today+'T10:00:00'},end:{dateTime:today+'T18:00:00'}},{summary:'나의 목표 발표',location:'워케이션 세션',start:{dateTime:today+'T14:00:00'},end:{dateTime:today+'T15:00:00'}},{summary:'[마감] 강의 자료 제출',start:{date:plus(2)},end:{date:plus(3)}},{summary:'기업 AI 특강',location:'예시 기업 연수원',start:{dateTime:plus(4)+'T14:00:00'},end:{dateTime:plus(4)+'T16:00:00'}}]},
+ mail:{resultCountEstimate:7,threads:[{messages:[{subject:'강의·교육 문의',sender:'예시',date:today}]},{messages:[{subject:'자문·미팅 일정 조율',sender:'예시',date:plus(-1)}]},{messages:[{subject:'행사·모임 안내',sender:'예시',date:plus(-2)}]}]},
+ notion:{results:[['강의·사업','할 일','예시 대학 강의 자료 업로드',plus(2)],['강의·사업','진행 중','기업 임원 AI 교육 준비',null],['강의·사업','답변 대기','미팅 후속 회신',null],['박사','할 일','강의평가·성적 확인',plus(3)],['박사','확인 필요','학위논문 장 구성',null],['대외활동','진행 중','멘토링 팔로우업',plus(5)],['대외활동','확인 필요','평가위원 등록',plus(-2)],['학사','확인 필요','교육 과정 수료 확인',null],['시스템','진행 중','AI 협업 자동화',null],['재무','확인 필요','정산 입금 확인',null],['개인','할 일','개인 일정 확인',null]].map(([c,s,t,d])=>({'카테고리':c,'진행 상태':s,'대제목/프로젝트':t,'date:마감일:start':d||undefined}))},
+ drive:{files:[{title:'예시_강의자료_v3.pptx',modifiedTime:today+'T09:00:00Z'},{title:'예시_특강_v2.pptx',modifiedTime:plus(-2)+'T09:00:00Z'}]}
+};
+const D=k=>S.demo?SAMPLE[k]:S[k];
+
+// ---------- 1층 ----------
+const dOf=e=>e.start&&(e.start.date||(e.start.dateTime||'').slice(0,10));
+const eOf=e=>e.end&&(e.end.date||(e.end.dateTime||'').slice(0,10));
+const tOf=e=>e.start&&e.start.dateTime?e.start.dateTime.slice(11,16):'종일';
+const dday=ds=>{const n=Math.round((new Date(ds+'T00:00:00')-new Date(today+'T00:00:00'))/864e5);return n<0?'지남':n===0?'D-day':'D-'+n};
+const DL=/마감|제출|신청|평가|기한|접수/;
+const md=ds=>ds.slice(5,10).replace('-','/');
+const clean=t=>String(t||'').replace(/\\([|~\[\]_*])/g,'$1');
+const rowsOpen=()=>{const p=D('notion');return((p&&p.results)||[]).filter(r=>r['대제목/프로젝트']&&r['진행 상태']&&r['진행 상태']!=='완료')};
+function draw1(){
+  const cal=D('cal'),mail=D('mail');
+  if(cal){
+    const evs=(cal.events||[]).filter(e=>e.status!=='cancelled');
+    const td=evs.filter(e=>{const s=dOf(e),en=eOf(e);return s===today||(s<today&&(en>today||(en===today&&e.end.dateTime)))});
+    fill('ev',td.map(e=>item('#F2F8FF',dOf(e)<today?'진행중':tOf(e),'k','color:#1C6FD1',e.summary||'(제목 없음)',e.location||'',link(e.htmlLink))),'오늘은 등록된 일정이 없어요.');
+    $('evN').textContent=td.length+'건';
+  }else{fill('ev',[],errs.cal?'':'일정을 기다리는 중이에요.');$('evN').textContent='-'}
+  const dls=[];
+  if(cal)(cal.events||[]).filter(e=>e.status!=='cancelled'&&DL.test(e.summary||'')&&dOf(e)>=today&&dOf(e)<=in7).forEach(e=>dls.push({d:dOf(e),t:e.summary,src:'캘린더',u:link(e.htmlLink)}));
+  const open=rowsOpen();let over=0;
+  open.forEach(r=>{const d=(r['date:마감일:start']||'').slice(0,10);if(!d)return;if(d<today)over++;else if(d<=in7)dls.push({d,t:clean(r['대제목/프로젝트']),src:'노션',u:link(r.url)})});
+  dls.sort((a,b)=>a.d<b.d?-1:1);
+  fill('dl',dls.slice(0,6).map(x=>item('#FFF6F3',dday(x.d),'dd','color:#C2412D;background:#FFE7E2',x.t,md(x.d)+' · '+x.src,x.u)),(cal||D('notion'))?'7일 안에 잡힌 마감이 없어요.':'');
+  $('dlS').className='note';$('dlS').textContent=D('notion')?(over?'마감이 지났는데 아직 열린 일이 '+over+'건 있어요. 2층에서 "지남" 표시를 확인해 주세요.':'마감이 지난 열린 일은 없어요.'):'노션 마감은 아직 못 불러왔어요. 캘린더 마감만 보여요.';
+  if(mail){
+    const th=mail.threads||[];
+    $('mN').textContent=mail.resultCountEstimate!=null?String(mail.resultCountEstimate):String(th.length);
+    fill('ml',th.slice(0,5).map(t=>{const m=(t.messages||[])[0]||{};const nm=((m.addressDisplayNames||[]).find(a=>a.emailAddress===m.sender)||{}).displayName||m.sender||'';return item('#fff',md(m.date||'0000-00-00'),'k','color:#8A5A00;width:48px',m.subject||'(제목 없음)',nm,link(t.viewUrl))}),'읽지 않은 메일이 없어요.');
+  }else{fill('ml',[],'');$('mN').textContent='-'}
+  const setNote=(id,k,okTxt)=>{const p=$(id);if(S.demo){p.className='note';p.textContent='예시 데이터'}else if(errs[k]){p.className='err';p.textContent=errs[k]}else{p.className='note';p.textContent=S[k]?okTxt:'불러오는 중'}};
+  setNote('evS','cal','구글 캘린더에서 불러옴');
+  setNote('mlS','mail','최근 7일, 기본 메일함 기준이에요. 답장이 필요한 메일만 고르는 기능은 다음 단계예요. ');
+}
+
+// ---------- 2층 ----------
+const ROOMS=[
+ {key:'강의·사업',name:'강의 · 사업',sub:'강의, 기업 교육, 미팅 · 자문',icon:P.lecture,tint:'#E1EFFF',ink:'#4A9BFF',text:'#1C6FD1'},
+ {key:'박사',also:['논문'],name:'박사과정 · 논문',sub:'학술 연구, 학술지',icon:P.phd,tint:'#EEE9FF',ink:'#9B7BFF',text:'#6A45E0'},
+ {key:'대외활동',name:'대외활동 · 멘토링',sub:'평가위원, 멘토링, 행사',icon:P.mentor,tint:'#D9F6EC',ink:'#2EC4A0',text:'#0E7A62'},
+ {key:'학사',name:'학사 · 자격',sub:'교육 과정, 인증',icon:P.note,tint:'#FFF0C9',ink:'#FFB020',text:'#A14F05'},
+ {key:'시스템',name:'시스템 · AI 도구',sub:'계정, 자동화, 도구 설정',icon:P.gear,tint:'#DDF5FB',ink:'#33C3E6',text:'#0B7A96'},
+ {key:'재무',name:'재무',sub:'정산, 입금 확인',icon:P.chart,tint:'#FFE7E2',ink:'#FF7A66',text:'#C2412D'},
+ {key:'개인',also:['__none'],name:'개인 · 미분류',sub:'개인 일, 분야가 비어 있는 일',icon:P.home,tint:'#EEE9FF',ink:'#9B7BFF',text:'#6A45E0'}
+];
+const GOALS=[{name:'쇼핑몰',sub:'유통 온라인 쇼핑몰',icon:P.shop,tint:'#FFE7E2',ink:'#FF7A66',text:'#C2412D'},{name:'유튜브',sub:'영상 제작 자동화',icon:P.video,tint:'#DDF5FB',ink:'#33C3E6',text:'#0B7A96'}];
+const ST={'확인 필요':'y','할 일':'','진행 중':'g','답변 대기':'p'};
+const inRoom=(r,rm)=>{const c=r['카테고리']||'__none';return c===rm.key||(rm.also||[]).includes(c)};
+const LEC_IN=/강의|특강|강연/,LEC_EX=/공개강의|강의평가|마감/;
+function draw2(){
+  const has=!!D('notion'),open=rowsOpen();
+  $('f2S').textContent=S.demo?'예시 데이터':errs.notion?'노션: '+errs.notion:has?'업무 목록의 열린 일 '+open.length+'건을 분야별로 보여 줘요':'업무 목록을 불러오는 중이에요';
+  const cards=ROOMS.map(rm=>{
+    const rs=open.filter(r=>inRoom(r,rm));
+    const b=el('button','room box');b.setAttribute('aria-pressed',rm.key===S.picked);b.style.cssText='--g:'+rgb(rm.ink)+';--ink2:'+rm.ink+';background:'+(rm.key===S.picked?rm.tint+'66':'#fff');
+    b.dataset.s=(rm.name+' '+rm.sub+' '+rs.map(r=>clean(r['대제목/프로젝트'])).join(' ')).toLowerCase();
+    const h=el('div','rh');const ic=el('div','ic');ic.style.background=rm.tint;ic.innerHTML=svg(rm.icon,rm.text);const t=el('div');t.append(el('h3',null,rm.name));const s=el('p',null,rm.sub);s.style.color=rm.text;t.append(s);
+    const c=el('div','cnt');c.style.color=rm.text;c.textContent=has?rs.length:'-';c.append(el('small',null,has?'건':''));h.append(ic,t,c);
+    const mix=el('div','mix');Object.keys(ST).forEach(k=>{const n=rs.filter(r=>r['진행 상태']===k).length;if(n)mix.append(el('span','chip '+ST[k],k+' '+n))});
+    if(has&&!rs.length)mix.append(el('span','note','열린 일이 없어요'));
+    b.append(h,mix);b.addEventListener('click',()=>{S.picked=rm.key;draw2();filter()});return b});
+  {const jc=el('a','room box');jc.href='./campus/index.html';jc.style.cssText='--g:74,155,255;background:#fff';jc.dataset.s='조캠 joysglobal ai campus 강의 사이트 단기 특강';const h=el('div','rh');const ic=el('div','ic');ic.style.background='#E1EFFF';ic.innerHTML=svg(P.video,'#1C6FD1');const t=el('div');t.append(el('h3',null,'조캠 강의 사이트'));const sp=el('p',null,'JoysGlobal AI Campus · 과정 안내');sp.style.color='#1C6FD1';t.append(sp);h.append(ic,t);const mix=el('div','mix');const act=el('span','chip g','바로 열기 →');mix.append(act,el('span','chip','전체 과정 · 단기 특강'));jc.append(h,mix);
+   jc.append(el('p','note','정규 과정과 단기 특강을 살펴보세요.'));
+   cards.push(jc)}
+  GOALS.forEach(g=>{const b=el('div','room box off');b.style.cssText='--g:'+rgb(g.ink)+';background:#fff';b.dataset.s=(g.name+' '+g.sub).toLowerCase();const h=el('div','rh');const ic=el('div','ic');ic.style.background=g.tint;ic.innerHTML=svg(g.icon,g.text);const t=el('div');t.append(el('h3',null,g.name));const s=el('p',null,g.sub);s.style.color=g.text;t.append(s);h.append(ic,t);const mix=el('div','mix');mix.append(el('span','chip y','확장 예정'),el('span','chip p','연결 전'));b.append(h,mix);cards.push(b)});
+  $('rooms').replaceChildren(...cards);
+  const rm=ROOMS.find(r=>r.key===S.picked),o=$('open');
+  const rs=open.filter(r=>inRoom(r,rm)).map(r=>({r,d:(r['date:마감일:start']||'').slice(0,10),s:(r['date:시작일:start']||'').slice(0,10)})).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:(a.s<b.s?1:-1));
+  const head=el('div','fl');head.style.gap='4px';const sm=el('p',null,'펼쳐진 방');sm.style.cssText='font-size:13px;font-weight:800;color:#0E7A62';head.append(sm,el('h3',null,rm.name),el('p','sb',has?'열린 일 '+rs.length+'건 · 마감이 있는 일부터 보여요':'노션 연결을 기다리는 중이에요'));
+  if(rm.key==='강의·사업'){const go=el('a','btn','조캠 강의 사이트 열기 →');go.href='./campus/index.html';go.style.cssText='align-self:flex-start;display:inline-flex;align-items:center;margin-top:8px';head.append(go,el('p','note','과정별 학습 주제와 실습을 확인하세요.'))}
+  const cols=el('div','cols');
+  const c1=el('div','fl');c1.style.gap='10px';c1.append(el('p','sub2','열린 일'));
+  rs.slice(0,12).forEach(x=>{const w=[];try{(JSON.parse(x.r['작업 위치']||'[]')||[]).forEach(v=>w.push(v))}catch(e){}
+    const sub=[x.r['진행 상태'],x.d?'마감 '+md(x.d)+(x.d<today?' (지남)':''):'',w.join(', ')].filter(Boolean).join(' · ');
+    const css=x.d&&x.d<today?'color:#C2412D;background:#FFE7E2':'color:#1C6FD1;background:#E1EFFF';
+    c1.append(item(rm.tint+'55',x.d?dday(x.d):({'확인 필요':'확인','답변 대기':'대기','진행 중':'진행'}[x.r['진행 상태']]||x.r['진행 상태']),'dd',css+';font-size:13px',clean(x.r['대제목/프로젝트']),sub,link(x.r.url)))});
+  if(has&&!rs.length)c1.append(el('p','empty','이 방에는 열린 일이 없어요.'));
+  if(rs.length>12)c1.append(el('p','note','외 '+(rs.length-12)+'건은 노션에서 볼 수 있어요.'));
+  cols.append(c1);
+  if(rm.key==='강의·사업'){
+    const c2=el('div','fl');c2.style.gap='10px';c2.append(el('p','sub2','다가오는 강의 (캘린더 30일)'));
+    const cal=D('cal');const lec=cal?(cal.events||[]).filter(e=>e.status!=='cancelled'&&LEC_IN.test(e.summary||'')&&!LEC_EX.test(e.summary||'')&&dOf(e)>=today):[];
+    lec.slice(0,5).forEach(e=>c2.append(item('#F2F8FF',md(dOf(e)),'k','color:#1C6FD1',e.summary,[tOf(e),e.location].filter(Boolean).join(' · '),link(e.htmlLink))));
+    if(!lec.length)c2.append(el('p','empty',cal?'30일 안에 제목에 강의·특강·강연이 들어간 일정이 없어요.':'캘린더를 기다리는 중이에요.'));
+    c2.append(el('p','note','캘린더 제목으로 자동으로 고른 거라 빠지거나 섞일 수 있어요.'));
+    c2.append(el('p','sub2','최근 고친 강의 자료 (드라이브)'));
+    const dv=D('drive');
+    if(dv)(dv.files||[]).slice(0,6).forEach(f=>c2.append(item('#FFFAEB',md((f.modifiedTime||'0000-00-00').slice(0,10)),'k','color:#A14F05;width:48px',f.title,'',link(f.viewUrl))));
+    if(!S.demo&&errs.drive)c2.append(el('p','err','구글 드라이브: '+errs.drive));
+    else if(!dv)c2.append(el('p','empty','드라이브를 확인하는 중이에요.'));
+    else c2.append(el('p','note','공개 화면에서는 예시 파일명만 표시합니다.'));
+    cols.append(c2);
+  }
+  o.replaceChildren(head,cols);
+}
+
+// ---------- 3층 ----------
+const LINKS=[['cal','구글 캘린더','오늘 일정과 마감을 1층에',P.cal,'#E1EFFF','#4A9BFF'],['mail','지메일','읽지 않은 메일을 1층에',P.mail,'#FFE7E2','#FF7A66'],['notion','노션 업무 목록','열린 일을 2층 방에',P.note,'#D9F6EC','#2EC4A0'],['drive','구글 드라이브','강의 자료를 강의 방에',P.drive,'#FFF0C9','#FFB020'],[null,'쇼핑몰 주문','주문 · 매출을 쇼핑몰 방에',P.cart,'#EEE9FF','#9B7BFF'],[null,'유튜브 조회수','조회수 · 구독자를 유튜브 방에',P.chart,'#DDF5FB','#33C3E6']];
+const AGENTS=[['아침 브리핑','오늘의 일정과 읽지 않은 메일 요약'],['업무 점검','진행 중인 일과 지연 사유 확인'],['하루 마무리','완료한 일과 다음 업무 정리'],['주간 보고','업무별 진행 상황 요약'],['콘텐츠 기획','주제 후보와 대본 초안 준비'],['회신 도우미','답장이 필요한 메일의 회신 초안 준비']];
+function draw3(){
+  $('links').replaceChildren(...LINKS.map(([k,n,w,ic,t,c])=>{const d=el('div','ln box');d.style.setProperty('--g',rgb(c));d.dataset.s=(n+' '+w).toLowerCase();const h=el('div','rh');const i=el('div','ic');i.style.cssText='width:44px;height:44px;background:'+t;i.innerHTML=svg(ic,c);h.append(i,el('h3',null,n));const st=k?(S.demo?['예시 데이터','y']:conn[k]):['2단계 연결','p'];d.append(h,el('p',null,w),el('span','chip '+st[1],st[0]));return d}));
+  $('agents').replaceChildren(...AGENTS.map(([n,w],i)=>{const d=el('div','ln box');d.style.setProperty('--g','46,196,160');d.dataset.s=(n+' '+w).toLowerCase();const h=el('div','rh');const ic=el('div','ic');ic.style.cssText='width:44px;height:44px;background:#D9F6EC';ic.innerHTML=svg(P.clock,'#0E7A62');h.append(ic,el('h3',null,n));d.append(h,el('p',null,w),el('span','chip '+('y'),'활용 예시'));return d}));
+}
+function filter(){const q=($('q').value||'').trim().toLowerCase();document.querySelectorAll('[data-s]').forEach(n=>{n.style.display=!q||n.dataset.s.includes(q)?'':'none'})}
+function drawAll(){draw1();draw2();draw3();filter();
+  const live=['cal','mail','notion'].filter(k=>S[k]).length;
+  $('mode').textContent=S.demo?'공개용 · 예시 데이터':live?'실시간 연결 '+live+'/3':'공개용 · 예시 데이터';$('mode').className='chip '+(S.demo?'y':live?'g':'y');}
+$('q').addEventListener('input',filter);
+const setMode=m=>{document.body.classList.toggle('phone',m==='mo');$('pc').setAttribute('aria-pressed',m==='pc');$('mo').setAttribute('aria-pressed',m==='mo')};
+$('pc').addEventListener('click',()=>setMode('pc'));$('mo').addEventListener('click',()=>setMode('mo'));
+$('re').addEventListener('click',()=>location.reload());
+drawAll();
+}</script>
+</body></html>
