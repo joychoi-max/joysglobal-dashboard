@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>통합 AI 대시보드 v3.5 | JoysGlobal</title>
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="JoysGlobal 통합 AI 대시보드 v3.5와 조캠 강의 사이트">
+<title>통합 AI 대시보드 v3.6 | JoysGlobal</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="JoysGlobal 통합 AI 대시보드 v3.6와 조캠 강의 사이트">
 
 <style>
 :root{color-scheme:light;--bg:#F2F8FF;--ink:#1B2B5E;--soft:#34508A;--sky:#4A9BFF;--skyt:#1C6FD1;--skybg:#E1EFFF}
@@ -15,6 +15,11 @@ body.phone .page{max-width:414px;border:12px solid #DCEBFF;border-radius:44px;ma
 .box{background:#fff;border-radius:24px;box-shadow:0 2px 4px rgba(var(--g),.16),0 12px 28px rgba(var(--g),.22),0 28px 56px rgba(var(--g),.14);--g:74,155,255}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#campusHelp{margin:12px 0 18px;padding:16px 20px;background:#e6f5f0;border:1px solid #a8ddcd;border-radius:18px;color:#135346}
+.campus-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.campus-options>div{flex:1 1 310px}
+.campus-options p{font-size:14px;line-height:1.55;margin-top:4px}
+.campus-options a.btn{display:inline-flex;align-items:center;color:white;background:#126b57;text-decoration:none}
 </style></head><body>
 <div class="page">
 
@@ -40,7 +45,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .btn.demo[aria-pressed=true]{background:#FFB020;color:#fff}
 </style>
 <header class="box">
-  <div class="brand"><div class="logo">JG</div><div><small>JoysGlobal Command Center · v3.5</small><h1>통합 AI 대시보드</h1></div></div>
+  <div class="brand"><div class="logo">JG</div><div><small>JoysGlobal Command Center · v3.6</small><h1>통합 AI 대시보드</h1></div></div>
   <div class="tools">
     <div class="seg" role="group" aria-label="화면 미리보기 전환"><button id="pc" aria-pressed="true">PC 화면</button><button id="mo" aria-pressed="false">모바일 화면</button></div>
     <span class="chip" id="date"></span>
@@ -50,6 +55,13 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     <a id="campusTop" class="btn" style="background:#126b57;display:inline-flex;align-items:center" href="./campus/index.html">조캠 강의 사이트 →</a>
   </div>
 </header>
+<aside id="campusHelp" hidden aria-live="polite">
+  <div class="campus-options">
+    <div><strong>조캠 원본 열기</strong><p>확인창에서 ‘JoysGlobal Campus 열기’를 선택하세요. 앱이 없거나 열리지 않으면 웹에서 공개 과정을 볼 수 있습니다.</p></div>
+    <a class="btn" href="./campus/index.html">웹에서 공개 과정 보기 →</a>
+    <button class="btn" id="campusClose" type="button">닫기</button>
+  </div>
+</aside>
 
 <style>
 .fl{display:flex;flex-direction:column;gap:16px}
@@ -124,7 +136,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-
   <div class="fh" style="margin-top:8px"><h2 style="font-size:21px">일하는 럭키들</h2><span class="d">자동화 활용 예시</span></div>
   <div class="g5" id="agents"></div>
 </section>
-<footer><span id="foot">공개 예시 화면입니다. 개인 메일, 일정, 업무 데이터는 불러오지 않습니다.</span><span>JoysGlobal · v3.5</span></footer>
+<footer><span id="foot">공개 예시 화면입니다. 개인 메일, 일정, 업무 데이터는 불러오지 않습니다.</span><span>JoysGlobal · v3.6</span></footer>
 </div>
 
 <script>{
@@ -133,6 +145,16 @@ const macCampus=/Mac/i.test(navigator.platform||'') && !(navigator.maxTouchPoint
 const catalog='./campus/index.html';
 const campusHref=macCampus?'joysglobal-jocam://open':catalog;
 $('campusTop').href=campusHref;
+if(macCampus){
+  $('campusTop').textContent='조캠 바로 열기 →';
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a');
+    if(!a||a.getAttribute('href')!==campusHref)return;
+    $('campusHelp').hidden=false;
+    $('campusHelp').scrollIntoView({block:'nearest'});
+  });
+  $('campusClose').onclick=()=>{$('campusHelp').hidden=true};
+}
 
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -228,17 +250,17 @@ function draw2(){
    main.setAttribute('aria-label',macCampus?'조캠 강의 사이트 · Mac에서 원본 열기':'조캠 강의 사이트 · 공개 과정 보기');
    jc.style.cssText='--g:74,155,255;background:#fff';jc.dataset.s='조캠 joysglobal ai campus 강의 사이트 단기 특강';const h=el('div','rh');const ic=el('div','ic');ic.style.background='#E1EFFF';ic.innerHTML=svg(P.video,'#1C6FD1');const t=el('div');t.append(el('h3',null,'조캠 강의 사이트'));const sp=el('p',null,macCampus?'JoysGlobal AI Campus · 원본':'JoysGlobal AI Campus · 과정 안내');sp.style.color='#1C6FD1';t.append(sp);h.append(ic,t);const mix=el('div','mix');mix.append(main);
    if(macCampus){
-     const preview=el('a','chip campus-preview','공개 과정 보기');preview.href=catalog;mix.append(preview);
+     const preview=el('a','chip campus-preview','웹에서 공개 과정 보기');preview.href=catalog;mix.append(preview);
    }else mix.append(el('span','chip','전체 과정 · 단기 특강'));
    jc.append(h,mix);
-   jc.append(el('p','note',macCampus?'이 Mac에서 조캠_열기.html을 엽니다.':'정규 과정과 단기 특강을 살펴보세요.'));
+   jc.append(el('p','note',macCampus?'이 Mac의 조캠 홈과 강의 목록을 엽니다.':'정규 과정과 단기 특강을 살펴보세요.'));
    cards.push(jc)}
   GOALS.forEach(g=>{const b=el('div','room box off');b.style.cssText='--g:'+rgb(g.ink)+';background:#fff';b.dataset.s=(g.name+' '+g.sub).toLowerCase();const h=el('div','rh');const ic=el('div','ic');ic.style.background=g.tint;ic.innerHTML=svg(g.icon,g.text);const t=el('div');t.append(el('h3',null,g.name));const s=el('p',null,g.sub);s.style.color=g.text;t.append(s);h.append(ic,t);const mix=el('div','mix');mix.append(el('span','chip y','확장 예정'),el('span','chip p','연결 전'));b.append(h,mix);cards.push(b)});
   $('rooms').replaceChildren(...cards);
   const rm=ROOMS.find(r=>r.key===S.picked),o=$('open');
   const rs=open.filter(r=>inRoom(r,rm)).map(r=>({r,d:(r['date:마감일:start']||'').slice(0,10),s:(r['date:시작일:start']||'').slice(0,10)})).sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:(a.s<b.s?1:-1));
   const head=el('div','fl');head.style.gap='4px';const sm=el('p',null,'펼쳐진 방');sm.style.cssText='font-size:13px;font-weight:800;color:#0E7A62';head.append(sm,el('h3',null,rm.name),el('p','sb',has?'열린 일 '+rs.length+'건 · 마감이 있는 일부터 보여요':'노션 연결을 기다리는 중이에요'));
-  if(rm.key==='강의·사업'){const go=el('a','btn','조캠 강의 사이트 열기 →');go.href=campusHref;go.style.cssText='align-self:flex-start;display:inline-flex;align-items:center;margin-top:8px';head.append(go,el('p','note',macCampus?'JoysGlobal Campus 앱으로 원본을 엽니다.':'과정별 학습 주제와 실습을 확인하세요.'))}
+  if(rm.key==='강의·사업'){const go=el('a','btn','조캠 강의 사이트 열기 →');go.href=campusHref;go.style.cssText='align-self:flex-start;display:inline-flex;align-items:center;margin-top:8px';head.append(go,el('p','note',macCampus?'이 Mac의 조캠 원본을 엽니다. 앱이 없으면 웹에서 공개 과정을 선택하세요.':'과정별 학습 주제와 실습을 확인하세요.'))}
   const cols=el('div','cols');
   const c1=el('div','fl');c1.style.gap='10px';c1.append(el('p','sub2','열린 일'));
   rs.slice(0,12).forEach(x=>{const w=[];try{(JSON.parse(x.r['작업 위치']||'[]')||[]).forEach(v=>w.push(v))}catch(e){}
